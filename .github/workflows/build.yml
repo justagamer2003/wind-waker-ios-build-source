@@ -1,3 +1,4 @@
+
 name: Test iCloud download
 
 on:
@@ -7,10 +8,11 @@ jobs:
   test:
     runs-on: macos-15
     steps:
-      - name: Test iCloud link
+      - name: Follow iCloud redirect
         env:
           ICLOUD_URL: ${{ secrets.ICLOUD_URL }}
         run: |
-          echo "Testing iCloud connection..."
-          curl -L -I --max-time 30 "$ICLOUD_URL"
-          
+          echo "Checking final iCloud response..."
+          curl -L -sS -o /dev/null \
+            -w "Final HTTP status: %{http_code}\nFinal content type: %{content_type}\nDownloaded bytes: %{size_download}\n" \
+            --max-time 60 "$ICLOUD_URL"
