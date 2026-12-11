@@ -1,5 +1,5 @@
 
-name: Test iCloud download
+name: Test iCloud direct link
 
 on:
   workflow_dispatch:
@@ -8,11 +8,11 @@ jobs:
   test:
     runs-on: macos-15
     steps:
-      - name: Follow iCloud redirect
+      - name: Install iCloud resolver
+        run: python3 -m pip install icloud-resolver
+
+      - name: Resolve iCloud link
         env:
           ICLOUD_URL: ${{ secrets.ICLOUD_URL }}
         run: |
-          echo "Checking final iCloud response..."
-          curl -L -sS -o /dev/null \
-            -w "Final HTTP status: %{http_code}\nFinal content type: %{content_type}\nDownloaded bytes: %{size_download}\n" \
-            --max-time 60 "$ICLOUD_URL"
+          icloud-resolver -r "$ICLOUD_URL"
