@@ -1,0 +1,27 @@
+name: Build Wind Waker HD IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          brew install cmake
+          python3 -m pip install pycryptodome
+
+      - name: Build iOS app
+        run: |
+          chmod +x tools/ios/build-ipa.sh
+          tools/ios/build-ipa.sh --no-content
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: WindWakerHD-IPA
+          path: build/ios/WindWakerHD.ipa
