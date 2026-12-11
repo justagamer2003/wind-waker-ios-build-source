@@ -14,18 +14,13 @@ jobs:
         with:
           ref: ios-port
 
-      - name: Check build environment
+      - name: Install build dependencies
         run: |
-          xcodebuild -version
           brew install cmake
-          cmake --version
-
-      - name: Install Python dependencies
-        run: |
           python3 -m venv .venv
           .venv/bin/python -m pip install pycryptodome icloud-resolver
 
-      - name: Download game and prepare keys
+      - name: Download game and build IPA
         env:
           ICLOUD_URL: ${{ secrets.ICLOUD_URL }}
           COMMON_KEY: ${{ secrets.COMMON_KEY }}
@@ -43,15 +38,15 @@ jobs:
 
           DIRECT_URL="$(.venv/bin/icloud-resolver -r "$ICLOUD_URL")"
 
+          echo "Downloading game..."
           curl -fL --retry 3 --retry-delay 5 \
             --output "$WUX" "$DIRECT_URL"
 
-          python3 -c 'import os,sys; p=sys.argv[1]; f=open(p,"rb"); assert f.read(4)==b"WUX0", "Invalid WUX file"; print("WUX verified:", os.path.getsize(p), "bytes")' "$WUX"
+          echo "Building IPA..."
+          PYTHON="$PWD/.venv/bin/python" \
+            tools/ios/build-ipa.sh --image "$WUX"
 
-      - name: Build IPA
-        run: |
-          tools/ios/build-ipa.sh \
-            --image "Legend of Zelda, The - The Wind Waker HD (USA, Asia) (En,Fr,Es).wux"
+          echo "Build completed."
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
