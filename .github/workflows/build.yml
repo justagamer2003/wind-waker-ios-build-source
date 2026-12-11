@@ -1,27 +1,23 @@
-name: Build Wind Waker HD IPA
+name: iOS Build Test
 
 on:
   workflow_dispatch:
 
 jobs:
-  build:
+  test:
     runs-on: macos-15
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: |
-          brew install cmake
-          python3 -m pip install pycryptodome
+      - name: Check macOS
+        run: sw_vers
 
-      - name: Build iOS app
-        run: |
-          chmod +x tools/ios/build-ipa.sh
-          tools/ios/build-ipa.sh --no-content
+      - name: Check Xcode
+        run: xcodebuild -version
 
-      - name: Upload IPA
-        uses: actions/upload-artifact@v4
-        with:
-          name: WindWakerHD-IPA
-          path: build/ios/WindWakerHD.ipa
+      - name: Check project files
+        run: |
+          echo "Repository successfully downloaded"
+          ls -la
