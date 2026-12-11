@@ -1,4 +1,4 @@
-name: iOS Build Test
+name: Test iCloud download
 
 on:
   workflow_dispatch:
@@ -6,18 +6,11 @@ on:
 jobs:
   test:
     runs-on: macos-15
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Check macOS
-        run: sw_vers
-
-      - name: Check Xcode
-        run: xcodebuild -version
-
-      - name: Check project files
+      - name: Test iCloud link
+        env:
+          ICLOUD_URL: ${{ secrets.ICLOUD_URL }}
         run: |
-          echo "Repository successfully downloaded"
-          ls -la
+          echo "Testing iCloud connection..."
+          curl -L -I --max-time 30 "$ICLOUD_URL"
+          
