@@ -8,11 +8,24 @@ jobs:
   test:
     runs-on: macos-15
     steps:
-      - name: Install iCloud resolver
-        run: python3 -m pip install icloud-resolver
+      - name: Create Python environment
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install icloud-resolver
 
       - name: Resolve iCloud link
         env:
           ICLOUD_URL: ${{ secrets.ICLOUD_URL }}
         run: |
-          icloud-resolver -r "$ICLOUD_URL"
+          DIRECT_URL="$(.venv/bin/icloud-resolver -r "$ICLOUD_URL")"
+          export DIRECT_URL
+
+          python3 - <<'PY'
+          import os
+          from urllib.parse import urlparse
+
+          url = urlparse(os.environ["DIRECT_URL"])
+          print("Protocol:", url.scheme)
+          print("Download server:", url.hostname)
+          print("Direct link resolved:", bool(url.scheme == "https" and url.hostname))
+          PY
