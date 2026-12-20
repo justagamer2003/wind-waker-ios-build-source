@@ -42,8 +42,7 @@ int swim_mode();
 void set_swim_mode(int m);
 void run_input(uint32_t buttons);  // filter_pad: the GamePad buttons of this read (L3 edges, ZR)
 void stick_input(float x, float y);  // filter_pad: the left stick of this read
-// fast forward (turbo.cpp): while ZR is held, cutscenes / dialogues run several logic steps per
-// frame
+// fast forward (turbo.cpp): while ZR is held, the emulated display clock runs faster in all game states
 bool ff_cutscenes();
 void set_ff_cutscenes(bool on);
 bool ff_dialogues();
