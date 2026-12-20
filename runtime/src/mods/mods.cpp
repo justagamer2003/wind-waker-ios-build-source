@@ -6,8 +6,8 @@
 //   WWHD_MOD_FIRST_PERSON=1    first person on R3 / mouse wheel
 //   WWHD_MOD_QUICK_DOORS=1     quick doors
 //   WWHD_MOD_FAST_SCENES=1     fast scene changes
-//   WWHD_MOD_FF_CUTSCENES=1    fast forward of cutscenes while ZR is held (WWHD_MOD_FF_RATE=4: display clock rate)
-//   WWHD_MOD_FF_DIALOGUES=1    the same for dialogues
+//   WWHD_MOD_FF_CUTSCENES=1    enable Turbo while ZR is held (also set WWHD_MOD_FF_DIALOGUES=1)
+//   WWHD_MOD_FF_DIALOGUES=1    paired Turbo enable switch; the display clock speeds up in all game states
 //   WWHD_MOD_RUN_SPEED=1.5     faster running (distance per step while Link runs)
 //   WWHD_MOD_SWIM_SPEED=1.5    faster swimming (the same while he swims)
 //   WWHD_MOD_RUN_MODE=0|1|2    running applies always, while L3 is held, or L3 switches it on and off
