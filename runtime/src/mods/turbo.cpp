@@ -82,7 +82,7 @@ int env_i(const char* n, int d) {
 }
 const int kDoorExtra = env_i("WWHD_MOD_DOOR_EXTRA", 3);    // 4 logic steps per frame
 const int kSceneExtra = env_i("WWHD_MOD_SCENE_EXTRA", 3);  // 4 transition steps per frame
-const double kFfRate = env_i("WWHD_MOD_FF_RATE", 4);     // display clock rate while fast forwarding
+// The rate is a live setting (mods::ff_rate), so the menu can change it without restarting.
 
 // The weather effects keep the rule of process deletion (see the quick doors' loop) with a countdown
 // of their own: rain, stars, spores (housi), fog (moya) and waves each have a phase byte in
@@ -268,7 +268,7 @@ void after_execute(Cpu* c, uint32_t execute_fn) {
     static bool ff_was = false;
     if (ff != ff_was) {
         ff_was = ff;
-        gx2::set_clock_rate(ff ? kFfRate : 1.0);
+        gx2::set_clock_rate(ff ? ff_rate() : 1.0);
 #ifdef __ANDROID__
         gfx::set_fast_forward(ff);  // frame generation would pace the game to its own rate
 #endif
