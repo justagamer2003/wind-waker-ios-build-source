@@ -48,6 +48,8 @@ bool ff_cutscenes();
 void set_ff_cutscenes(bool on);
 bool ff_dialogues();
 void set_ff_dialogues(bool on);
+float ff_rate();  // display-clock multiplier, selectable from the iOS Mods menu
+void set_ff_rate(float rate);
 bool ff_button();  // ZR is held (last pad read)
 int event_mode_now();  // turbo.cpp: 0 no event, 1 dialogue, 2 / 3 cutscene
 // for daPy_lk_c::posMoveFromFootPos (true60_link.cpp): the factor for Link's horizontal movement
