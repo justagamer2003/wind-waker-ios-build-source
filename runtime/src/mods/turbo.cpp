@@ -23,14 +23,11 @@
 // handing over the shield (issue #15). It made scene changes only ~3 frames shorter. The scenes themselves (actors,
 // events, cutscenes) keep running at normal speed, so no story event is shortened.
 //
-// Fast forward: while ZR is held during an event, the emulated display clock runs kFfRate times
-// as fast (gx2::set_clock_rate), so the game plays whole frames faster: every frame is calculated
-// and drawn as usual, so nothing differs from normal play but the speed, which the device's
-// rendering limits. (Extra logic steps between two drawn frames, as quick doors uses, halted the
-// game in cutscenes: J3DPacket "mEntryPtr == 0" when a model was created in such a step.) The event
-// controller's mode (dEvt_control_c::mMode) says what runs: 1 a dialogue (talk event), 2 or 3 a
-// cutscene (demo or compulsory event, also the messages inside it). Cutscenes and dialogues are
-// switched separately. Text boxes still wait for their button.
+// Turbo: while enabled and ZR is held, the emulated display clock runs kFfRate times as fast
+// (gx2::set_clock_rate). This speeds up the whole game, not only dialogue and cutscenes: every
+// frame is still calculated and drawn as usual, with the practical rate limited by the device.
+// Extra logic steps between drawn frames are deliberately not used here; they can halt the game
+// when models are created during a cutscene (J3DPacket "mEntryPtr == 0").
 //
 // All act on full logic passes only (not on the 60 fps in-between passes) and in all 60 fps modes.
 #include <algorithm>
@@ -115,11 +112,9 @@ int event_mode() { return ld8(kEvtCtrl + kEvtMode); }
 }  // namespace
 int event_mode_now() { return event_mode(); }
 namespace {
-// fast forward applies to the event running now
+// The existing Turbo switch enables acceleration in every game state, not just events.
 bool ff_now() {
-    if (!ff_button()) return false;
-    int m = event_mode();
-    return m == 1 ? ff_dialogues() : (m == 2 || m == 3) ? ff_cutscenes() : false;
+    return ff_button() && (ff_dialogues() || ff_cutscenes());
 }
 
 // debug: WWHD_MOD_DOOR_DELETE=1 runs process deletion in the extra steps too (the behaviour before
