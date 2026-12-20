@@ -882,6 +882,20 @@ static NSInteger nearest(const std::vector<float>& v, float x) {
             [self loadPrefs];
         }];
     });
+    const bool turboOn = mods::ff_cutscenes() || mods::ff_dialogues();
+    add([NSString stringWithFormat:@"Turbo (hold ZR): %@", turboOn ? @"On" : @"Off"], ^{
+        bool on = !(mods::ff_cutscenes() || mods::ff_dialogues());
+        mods::set_ff_cutscenes(on);
+        mods::set_ff_dialogues(on);
+        [self showMenu];
+    });
+    static const std::vector<float> turboRates = {1.0f, 1.5f, 2.0f, 3.0f, 4.0f};
+    NSArray* turboRateNames = @[ @"1×", @"1.5×", @"2×", @"3×", @"4×" ];
+    add([NSString stringWithFormat:@"Turbo speed: %.1f×", mods::ff_rate()], ^{
+        [self choose:@"Turbo speed" options:turboRateNames current:nearest(turboRates, mods::ff_rate()) apply:^(NSInteger i) {
+            mods::set_ff_rate(turboRates[i]);
+        }];
+    });
     add([NSString stringWithFormat:@"Performance overlay: %@", ios::perf_overlay() ? @"On" : @"Off"], ^{
         ios::set_perf_overlay(!ios::perf_overlay());
         [self showMenu];
