@@ -3,6 +3,9 @@ name: Build Wind Waker HD IPA
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ios-mod-manager
 
 jobs:
   build:
