@@ -46,6 +46,7 @@ std::atomic<bool> g_doors{env_on("WWHD_MOD_QUICK_DOORS")};
 std::atomic<bool> g_scenes{env_on("WWHD_MOD_FAST_SCENES")};
 std::atomic<bool> g_ff_cut{env_on("WWHD_MOD_FF_CUTSCENES")};
 std::atomic<bool> g_ff_talk{env_on("WWHD_MOD_FF_DIALOGUES")};
+std::atomic<float> g_ff_rate{env_f("WWHD_MOD_FF_RATE", 4.0f)};
 std::atomic<bool> g_zr{false};
 std::atomic<float> g_run{env_f("WWHD_MOD_RUN_SPEED", 1.0f)};
 std::atomic<float> g_swim{env_f("WWHD_MOD_SWIM_SPEED", 1.0f)};
@@ -91,6 +92,14 @@ bool ff_cutscenes() { return g_ff_cut.load(std::memory_order_relaxed); }
 void set_ff_cutscenes(bool on) { g_ff_cut = on; note("fast forward of cutscenes (ZR)", on); }
 bool ff_dialogues() { return g_ff_talk.load(std::memory_order_relaxed); }
 void set_ff_dialogues(bool on) { g_ff_talk = on; note("fast forward of dialogues (ZR)", on); }
+float ff_rate() { return g_ff_rate.load(std::memory_order_relaxed); }
+void set_ff_rate(float rate) {
+    // Supported menu values: 1x, 1.5x, 2x, 3x and 4x.
+    if (rate < 1.0f) rate = 1.0f;
+    if (rate > 4.0f) rate = 4.0f;
+    g_ff_rate.store(rate, std::memory_order_relaxed);
+    LOG("[mods] fast-forward rate x%.1f", rate);
+}
 bool ff_button() { return g_zr.load(std::memory_order_relaxed); }
 bool fast_scenes() { return g_scenes.load(std::memory_order_relaxed); }
 void set_fast_scenes(bool on) { g_scenes = on; note("fast scene changes", on); }
