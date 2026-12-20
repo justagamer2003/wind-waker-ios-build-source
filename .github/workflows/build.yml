@@ -12,7 +12,7 @@ jobs:
       - name: Checkout iOS branch
         uses: actions/checkout@v4
         with:
-          ref: ios-port
+          ref: ios-mod-manager
 
       - name: Install build dependencies
         run: |
